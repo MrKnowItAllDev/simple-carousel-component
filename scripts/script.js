@@ -30,10 +30,12 @@ function createSlide() {
 
     img.style.width = `400px`;
     img.style.height = `200px`;
+    buttons[0].classList.add("active");
     setupDefaultImage(img, container);
 
     buttons.forEach((button, idx) => {
         button.addEventListener('click', (e) => {
+            updatePosition(buttons, idx);
             img.src = getImages()[idx];
             container.appendChild(img);
             index.setCount(idx);
@@ -42,11 +44,17 @@ function createSlide() {
 
     arrowBtnEvents(index, img, container, getImages());
     setInterval(() => {
+        updatePosition(buttons, (index.getCount() + 1) % getImages().length);
         img.src = getImages()[index.increment() % (getImages().length)];
-        console.log(index.getCount() % (getImages().length));
         container.appendChild(img);
     }, 6000);
+}
 
+function updatePosition(buttons, index) {
+    buttons.forEach((button, idx) => {
+        if (idx === index) button.classList.add("active");
+        else button.classList.remove("active");
+    })
 }
 
 function arrowBtnEvents(index, img, container, images) {
@@ -55,13 +63,13 @@ function arrowBtnEvents(index, img, container, images) {
 
     lArrow.addEventListener('click', (e) => {
         img.src = getImages()[index.increment() % (images.length)];
-        console.log("left arrow clicked: ",index.getCount() % (images.length));
+        updatePosition(buttons, index.getCount());
         container.appendChild(img);
     });
 
     rArrow.addEventListener('click', (e) => {
         img.src = getImages()[index.decrease() % (images.length)];
-        console.log("right arrow clicked: ", index.getCount() % (images.length));
+        updatePosition(buttons, index.getCount())
         container.appendChild(img);
     });
 }
