@@ -1,0 +1,45 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.carousel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 500px;
+    height: 300px;
+    justify-content: space-evenly;
+    margin-left: 200px;
+}
+
+.bread-crumbs {
+    width: 150px;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.crumb {
+    width: 12px;
+    height: 12px;
+    border: none;
+    border-radius: 50%;
+}
+
+.l-arrow,
+.r-arrow {
+    width: 42px;
+    height: 42px;
+    border: none;
+    padding: 4px;
+    align-items: center;
+    border-radius: 50%;
+}
